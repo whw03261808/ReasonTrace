@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "passed": 23,
+  "total": 23,
+  "elapsed_seconds": 0.928,
+  "generated_at": "2026-12-17T10:52:48+00:00",
+  "runner": "python -m unittest discover -s tests -v",
+  "python": "3.12.14",
+  "cases": [
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_abstention_has_no_draft_or_fabricated_evidence",
+      "label": "拒答分支不生成草稿、不附虚假证据标识",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_evidence_numbers_are_not_false_alarms",
+      "label": "证据中已有的数字不应误报",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_expected_document_for_chain_of_thought_question",
+      "label": "思维链问题应召回忠实性边界文档",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_expected_document_for_multihop_question",
+      "label": "多跳问题应召回交错检索与图结构文档",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_expected_document_for_rag_question",
+      "label": "RAG 问题应召回检索增强文档",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_full_controlled_matrix_over_main_notes",
+      "label": "14 篇主题笔记：原文全通过，三类扰动全拦截",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_invalid_inputs_are_rejected",
+      "label": "非法输入应在边界处被拒绝",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_manual_draft_can_be_reviewed",
+      "label": "人工编辑草稿也会走同一套审校规则",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_negation_count_handles_compound_cues",
+      "label": "否定检查区分复合线索与单字线索",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_negation_flip_is_detected",
+      "label": "反转核心谓语的否定极性应触发否定风险",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_numeric_injection_is_detected",
+      "label": "植入证据外数字 9999 应触发数字风险",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_offtopic_sentence_is_detected",
+      "label": "混入校园通知句应触发主题支持风险",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_original_extractive_draft_passes_candidate_check",
+      "label": "原文摘录在四组示例中均不触发规则风险",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_repair_falls_back_to_top_evidence",
+      "label": "修正输出必须回退为 Top-1 证据原文而非生成式改写",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_retrieval_and_review_are_deterministic",
+      "label": "同一输入的排序与审校结论应完全可复现",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.EngineTests.test_unrelated_question_is_abstained",
+      "label": "知识库外问题应低于阈值并拒答",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.HttpTests.test_health_and_home_are_served",
+      "label": "健康检查与静态首页可访问",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.HttpTests.test_invalid_http_requests_get_4xx",
+      "label": "错误来源、媒体类型与请求体得到 4xx 响应",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.HttpTests.test_review_api_abstains_out_of_domain",
+      "label": "审校 API 对知识库外问题走拒答分支",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.HttpTests.test_review_api_exposes_perturbed_risk",
+      "label": "审校 API 对数字扰动返回可定位的风险句子",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.HttpTests.test_review_api_returns_claim_level_result",
+      "label": "审校 API 返回证据、草稿与逐句结果",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.HttpTests.test_selfcheck_endpoint_is_readable",
+      "label": "自检接口返回结构化记录",
+      "status": "passed"
+    },
+    {
+      "name": "tests.test_evidence_lab.HttpTests.test_static_assets_are_local",
+      "label": "CSS 与 JS 资产均由本地服务提供",
+      "status": "passed"
+    }
+  ],
+  "scope_note": "断言只证明本原型已覆盖的代码分支与数据流符合预期，不证明开放域事实准确率。",
+  "raw_output": ".......................\n----------------------------------------------------------------------\nRan 23 tests in 0.928s\n\nOK\n"
+}

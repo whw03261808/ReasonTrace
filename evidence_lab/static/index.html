@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="思证 ReasonTrace：从符号推理到检索增强的综述图谱与证据审校工作台。">
+  <title>思证 ReasonTrace · 证据推理工作台</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#atlas" data-nav="atlas" aria-label="思证 ReasonTrace 首页">
+      <span class="brand-mark" aria-hidden="true"><span>证</span></span>
+      <span class="brand-copy"><strong>思证</strong><small>REASONTRACE</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <button class="nav-btn is-active" type="button" data-view="atlas"><span>01</span> 演进图谱</button>
+      <button class="nav-btn" type="button" data-view="lab"><span>02</span> 证据审校</button>
+      <button class="nav-btn" type="button" data-view="check"><span>03</span> 口径与自检</button>
+    </nav>
+    <div class="local-badge"><i></i> LOCAL · OFFLINE</div>
+  </header>
+
+  <main>
+    <section class="view is-active" id="view-atlas" aria-label="演进图谱">
+      <div class="hero atlas-hero">
+        <div class="hero-copy">
+          <p class="eyebrow" id="atlas-eyebrow">SURVEY-TO-SYSTEM · 综述配套原型</p>
+          <h1 id="atlas-headline"><span>推理不是一条直线，</span><span>而是一组可组合的能力。</span></h1>
+          <p class="hero-intro" id="atlas-intro"></p>
+          <div class="hero-actions">
+            <button class="btn primary" type="button" id="go-lab">进入证据审校 <b>→</b></button>
+            <button class="btn text" type="button" id="go-check">先看能力边界</button>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <div class="aside-index">阅读提示 <span>READING NOTE / 01</span></div>
+          <p>这不是四个互相取代的“版本”，而是<strong>表示、控制与验证</strong>三种设计选择的组合。</p>
+          <p>点击下方任一路线，查看它的核心命题、能力增益与结构盲区。</p>
+          <div class="aside-rule"></div>
+          <div class="aside-stats">
+            <div><b>04</b><span>推理范式</span></div>
+            <div><b id="doc-count">18</b><span>本地证据文档</span></div>
+            <div><b>00</b><span>外部网络请求</span></div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="kicker">01 / EVOLUTION MAP</p>
+          <h2>从符号到证据：四次能力迁移</h2>
+        </div>
+        <p>四张卡片由左至右是历史出现的大致顺序。新范式吸收旧思想，并没有让旧思想失效。</p>
+      </div>
+      <div class="timeline" id="timeline" aria-label="推理范式时间线"></div>
+      <div class="stage-detail" id="stage-detail" aria-live="polite"></div>
+      <div class="dimensions" id="dimensions"></div>
+      <div class="atlas-footnote">
+        <span class="note-mark">i</span>
+        <p>图谱中的年代用于表示思想谱系的起点，不代表某个模型或方法的首次发表年。代表工作见各阶段下方，完整出处见课程论文参考文献。</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-lab" aria-label="证据审校">
+      <div class="lab-heading">
+        <div>
+          <p class="eyebrow">02 / EVIDENCE REVIEW LAB</p>
+          <h1>把每一句话，<em>交还给证据。</em></h1>
+        </div>
+        <p>检索只负责找材料；审校要回答的是：这句话的依据在哪里？如果找不到，系统应该承认不知道。</p>
+      </div>
+
+      <div class="lab-grid">
+        <section class="panel query-panel" aria-label="提问与取证">
+          <div class="panel-title"><span>01</span><h2>提问与取证</h2><small>RETRIEVE</small></div>
+          <label class="field-label" for="question">研究问题</label>
+          <textarea id="question" rows="3" maxlength="300" placeholder="输入一个与综述主题相关的问题…"></textarea>
+          <div class="sample-area">
+            <span class="micro-label">示例问题</span>
+            <div class="sample-chips" id="sample-chips"></div>
+          </div>
+
+          <div class="variant-area">
+            <div class="variant-head">
+              <span class="micro-label">抽取式草稿的选择</span>
+              <span class="tiny-note">不是大模型生成</span>
+            </div>
+            <div class="variant-buttons" id="variant-buttons" role="group" aria-label="草稿扰动方式">
+              <button class="variant is-active" type="button" data-perturbation="original"><i></i>原文摘录</button>
+              <button class="variant" type="button" data-perturbation="number"><i></i>植入错误数字</button>
+              <button class="variant" type="button" data-perturbation="negate"><i></i>反转否定</button>
+              <button class="variant" type="button" data-perturbation="offtopic"><i></i>混入无关句</button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn primary wide" type="button" id="run-review"><span>运行检索与审校</span><b>→</b></button>
+            <button class="btn outline" type="button" id="export-json" disabled>导出审计 JSON</button>
+          </div>
+          <p class="helper" id="run-helper">Ctrl + Enter 运行 · 草稿可切换扰动，观察同一问题下的不同风险信号</p>
+          <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+          <div class="retrieval-block" id="retrieval-block" hidden>
+            <div class="block-heading">
+              <h3>候选证据</h3>
+              <span id="threshold-label"></span>
+            </div>
+            <div class="evidence-list" id="evidence-list"></div>
+          </div>
+        </section>
+
+        <section class="panel audit-panel" aria-label="主张级审校">
+          <div class="panel-title"><span>02</span><h2>主张级审校</h2><small>VERIFY</small></div>
+          <div class="empty-state" id="empty-state">
+            <div class="empty-orbit" aria-hidden="true"><span>证</span><i></i><b></b></div>
+            <h3>等待一次可核验的回答</h3>
+            <p>选择左侧示例，或输入自己的问题。系统会先检索证据，再对抽取式草稿逐句检查数字、否定与主题支持。</p>
+            <div class="empty-steps">
+              <span><b>1</b> 找到证据</span><i>→</i><span><b>2</b> 拆成主张</span><i>→</i><span><b>3</b> 处置或拒答</span>
+            </div>
+          </div>
+          <div class="result" id="result" hidden aria-live="polite">
+            <div class="decision" id="decision">
+              <div class="decision-sign" id="decision-sign">✓</div>
+              <div><small>系统处置 · ACTION</small><h2 id="decision-title"></h2><p id="decision-detail"></p></div>
+            </div>
+            <div class="trace" id="trace"></div>
+            <div class="draft-block" id="draft-block">
+              <div class="block-heading"><h3>待核验草稿</h3><span id="draft-mode" class="pill"></span></div>
+              <div class="draft-text" id="draft-text"></div>
+            </div>
+            <div class="signal-grid" id="signal-grid"></div>
+            <div class="claims-wrap" id="claims-wrap">
+              <div class="block-heading"><h3>逐句核验</h3><span id="claim-summary"></span></div>
+              <div class="claim-list" id="claim-list"></div>
+            </div>
+            <div class="correction-block" id="correction-block">
+              <div class="correction-label"><span>↳</span> 系统最终输出 <small id="correction-label"></small></div>
+              <p id="correction-text"></p>
+            </div>
+            <div class="audit-boundary"><span>!</span><p id="audit-note">“得到证据支持”是规则与相似度筛出的候选，不是事实为真的概率。</p></div>
+          </div>
+        </section>
+      </div>
+      <div class="lab-footnote">
+        <p><strong>原型边界</strong> 本工作台只实现检索增强与事后校验中可以离线复现的部分。回退文本是 Top-1 证据原文，不是生成模型的重写结果；所有分数均为本原型的内部信号，不是大模型幻觉率的实测值。</p>
+      </div>
+    </section>
+
+    <section class="view" id="view-check" aria-label="口径与自检">
+      <div class="check-heading">
+        <p class="eyebrow">03 / SCOPE &amp; SELF-CHECK</p>
+        <h1>先说明它<em>不做什么</em>，<br>再说明它做了什么。</h1>
+        <p>一个可信的系统原型，应该像综述一样明确自己的证据边界。以下是可以现场复查的运行口径与自动化断言。</p>
+      </div>
+      <div class="boundary-grid">
+        <article class="boundary-card accent-teal">
+          <span class="boundary-no">01</span><h3>真实运行，不是预录动画</h3>
+          <p>每次点击都调用本地 Python 后端：分字词、算余弦、排序候选、生成草稿、逐句审校并返回可导出的审计记录。</p>
+          <footer>Standard library only</footer>
+        </article>
+        <article class="boundary-card accent-orange">
+          <span class="boundary-no">02</span><h3>抽取式草稿，不是大模型</h3>
+          <p>“草稿”来自检索到的综述笔记。数字、否定、离题句是可控扰动，用来检查审校链路能否定位风险，不代表自然幻觉分布。</p>
+          <footer>No LLM call · No network</footer>
+        </article>
+        <article class="boundary-card accent-ochre">
+          <span class="boundary-no">03</span><h3>风险信号，不是事实验证器</h3>
+          <p>词面相似、数字一致与否定极性只提供线索。转述、蕴含、多义与冲突证据都超出当前规则，阈值也只在自编样例上调试。</p>
+          <footer>Teaching prototype · Not a benchmark</footer>
+        </article>
+      </div>
+
+      <div class="check-grid">
+        <article class="selfcheck-card">
+          <div class="selfcheck-top">
+            <div><p class="kicker">AUTOMATED SELF-CHECK</p><h2>自动化自检</h2></div>
+            <div class="score-seal" id="score-seal"><b id="passed-count">—</b><span id="total-count">自检尚未运行</span></div>
+          </div>
+          <p id="selfcheck-summary" class="selfcheck-summary">正在读取自检记录…</p>
+          <ul class="case-list" id="case-list"></ul>
+          <div class="command-line"><span>$</span><code>python -m unittest discover -s tests -v</code></div>
+          <p class="selfcheck-note">这些断言证明已覆盖的代码分支与数据流符合预期，不证明系统在开放世界中的事实准确率。</p>
+        </article>
+        <article class="api-card">
+          <p class="kicker">FRONTEND ↔ BACKEND</p>
+          <h2>三个核心接口</h2>
+          <div class="api-row"><span class="verb get">GET</span><code>/api/paradigms</code><p>返回四阶段、三维度与代表工作，驱动演进图谱。</p></div>
+          <div class="api-row"><span class="verb post">POST</span><code>/api/review</code><p>输入问题、草稿或扰动方式；返回候选证据、逐句核验、最终处置。</p></div>
+          <div class="api-row"><span class="verb get">GET</span><code>/api/selfcheck</code><p>返回最近一次真实测试记录，供本页对照，不生成虚拟准确率。</p></div>
+          <div class="loop-diagram">
+            <span>问题</span><i>→</i><span>检索</span><i>→</i><span>草稿</span><i>→</i><span>核验</span><i>→</i><b>处置</b>
+          </div>
+        </article>
+      </div>
+      <div class="check-footer"><span>思证 ReasonTrace v1.0</span><span>课程论文主线 B · 综述配套系统原型</span><span>Python 3.10+ · 127.0.0.1 only</span></div>
+    </section>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
